@@ -1,0 +1,39 @@
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var name = ""
+    @State private var email = ""
+    @State private var isRegistered = false
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Text("Student Registration")
+                .font(.largeTitle)
+                .bold()
+
+            TextField("Enter your name", text: $name)
+                .textFieldStyle(.roundedBorder)
+
+            TextField("Enter your email", text: $email)
+                .textFieldStyle(.roundedBorder)
+                .keyboardType(.emailAddress)
+
+            Button("Register") {
+                if !name.isEmpty && email.contains("@") {
+                    isRegistered = true
+                }
+            }
+            .buttonStyle(.borderedProminent)
+
+            if isRegistered {
+                Text("Welcome, \(name)!")
+                    .foregroundStyle(.green)
+            }
+        }
+        .padding()
+    }
+}
