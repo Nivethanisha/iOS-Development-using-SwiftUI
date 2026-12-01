@@ -1,0 +1,20 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var studyHours = 2.0
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Text("Daily Study Hours")
+                .font(.title)
+
+            Slider(value: $studyHours, in: 1...10, step: 1)
+
+            Text("Study Hours: \(Int(studyHours))")
+        }
+        .padding()
+    }
+}
