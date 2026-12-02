@@ -1,0 +1,22 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var deadline = Date()
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Text("Select Assignment Deadline")
+                .font(.title)
+
+            DatePicker(
+                "Deadline",
+                selection: $deadline,
+                displayedComponents: .date
+            )
+        }
+        .padding()
+    }
+}
