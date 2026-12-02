@@ -1,0 +1,17 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var sessions = 1
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Text("Study Sessions")
+
+            Stepper("Sessions: \(sessions)", value: $sessions, in: 1...10)
+        }
+        .padding()
+    }
+}
