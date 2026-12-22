@@ -1,0 +1,31 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    var body: some View {
+
+        NavigationStack {
+
+            VStack(spacing: 20) {
+
+                Text("Home Screen")
+                    .font(.largeTitle)
+
+                NavigationLink("Go to Second Screen") {
+                    SecondView()
+                }
+            }
+            .navigationTitle("Home")
+        }
+    }
+}
+
+struct SecondView: View {
+
+    var body: some View {
+
+        Text("Welcome to Second Screen")
+            .font(.title)
+            .navigationTitle("Second Screen")
+    }
+}
