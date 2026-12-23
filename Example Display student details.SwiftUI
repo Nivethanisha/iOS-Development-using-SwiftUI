@@ -1,0 +1,37 @@
+import SwiftUI
+
+struct Student: Identifiable {
+    let id = UUID()
+    let name: String
+    let department: String
+}
+
+struct ContentView: View {
+
+    let students = [
+        Student(name: "Arun", department: "CSE"),
+        Student(name: "Jaya", department: "IT"),
+        Student(name: "Kavin", department: "ECE"),
+        Student(name: "Divya", department: "CSE")
+    ]
+
+    var body: some View {
+
+        NavigationStack {
+
+            List(students) { student in
+
+                VStack(alignment: .leading) {
+
+                    Text(student.name)
+                        .font(.headline)
+
+                    Text(student.department)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 5)
+            }
+            .navigationTitle("Students")
+        }
+    }
+}
