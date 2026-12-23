@@ -1,0 +1,22 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    var body: some View {
+
+        NavigationStack {
+
+            Text("Welcome")
+                .navigationTitle("Home")
+                .toolbar {
+
+                    ToolbarItem(placement: .topBarTrailing) {
+
+                        Button("Help") {
+                            print("Help clicked")
+                        }
+                    }
+                }
+        }
+    }
+}
