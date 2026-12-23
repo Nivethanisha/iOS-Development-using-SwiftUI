@@ -1,0 +1,17 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    let subjects = ["Java", "Python", "Swift", "SQL", "HTML"]
+
+    var body: some View {
+
+        List {
+
+            ForEach(subjects, id: \.self) { subject in
+
+                Text(subject)
+            }
+        }
+    }
+}

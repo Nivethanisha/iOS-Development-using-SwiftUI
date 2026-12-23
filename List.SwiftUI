@@ -1,0 +1,16 @@
+import SwiftUI
+
+struct ContentView: View {
+
+    var body: some View {
+
+        List {
+
+            Text("Java")
+            Text("Python")
+            Text("Swift")
+            Text("SQL")
+            Text("HTML")
+        }
+    }
+}
