@@ -1,0 +1,43 @@
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var assignments = [
+        "Complete Java Assignment",
+        "Prepare SQL Notes",
+        "Submit SwiftUI Project"
+    ]
+
+    var body: some View {
+
+        NavigationStack {
+
+            List {
+
+                ForEach(assignments, id: \.self) { assignment in
+
+                    Text(assignment)
+                }
+                .onDelete { indexSet in
+                    assignments.remove(atOffsets: indexSet)
+                }
+            }
+            .navigationTitle("Assignments")
+            .toolbar {
+
+                ToolbarItem(placement: .topBarTrailing) {
+
+                    Button {
+
+                        assignments.append("New Assignment")
+
+                    } label: {
+
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+        }
+    }
+}
